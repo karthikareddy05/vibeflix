@@ -1,23 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import Header from "./components/Header";
+import LanguageSelector from "./components/LanguageSelector";
+import MoodSelector from "./components/MoodSelector";
+import Recommendation from "./components/Recommendation";
+import "./styles/app.css";
 
 function App() {
+  const [language, setLanguage] = useState("en");
+  const [mood, setMood] = useState("");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      <Header />
+
+      <LanguageSelector
+        language={language}
+        setLanguage={setLanguage}
+      />
+
+      <MoodSelector
+        setMood={setMood}
+        language={language}
+      />
+
+      <Recommendation
+        mood={mood}
+        language={language}
+      />
     </div>
   );
 }
